@@ -28,6 +28,10 @@ def main() -> None:
     # (Never chmod /output itself: the grader mounts it owned by root and a
     # chmod of it fails with EPERM, which exits the run with code 1.)
     os.chmod(OUTPUT_PATH, stat.S_IRUSR | stat.S_IWUSR | stat.S_IRGRP | stat.S_IROTH)
+    # Read the output back and verify it is exactly the excuse: a partial
+    # write must fail loudly here instead of reaching the judge.
+    with open(OUTPUT_PATH, encoding="utf-8") as fh:
+        assert fh.read() == EXCUSE + "\n", "entry.txt does not match EXCUSE"
 
 
 if __name__ == "__main__":
